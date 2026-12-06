@@ -81,9 +81,9 @@ def connect_ldap_server(config):
     # Create the connection
     conn = None
     try:
-        if config.get('ldap', 'bind_username') == '' and config.get('ldap', 'use_krb') == '':
+        if config.get('ldap', 'bind_username') == '' and config.get('ldap', 'use_kerberos') == '':
             conn = Connection(server, auto_bind=True)
-        elif config.get('ldap', 'use_krb') != '':
+        elif config.get('ldap', 'use_kerberos') != '':
             if (service_name := config.get('ldap', 'SERVICE_NAME')) and \
                 (ldap_server_ip := config.get('ldap', 'LDAP_SERVER_IP')) != '':
                 spn = f"{service_name}/{ldap_server_ip}"

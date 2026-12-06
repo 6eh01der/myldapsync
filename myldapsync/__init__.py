@@ -13,6 +13,8 @@
 
 import argparse
 import os
+import sys
+import mysql.connector
 
 import configparser
 
@@ -231,7 +233,7 @@ def main():
                     cur.execute(f'{privilege_list}')
                     cur.execute(f'{user_grants}')
                     cur.execute(f'{user_admin_grants}')
-                    if (filter_string := config.get('mysql', 'filter_string')) != '' and \
+                    if (filter_string := config.get('ldap', 'filter_string')) != '' and \
                        ("(objectClass=group)" in filter_string or \
                        "(objectClass=groupOfNames)" in filter_string):
                         cur.execute(f'GRANT PROXY ON "{user_name}" TO ''@'';')
