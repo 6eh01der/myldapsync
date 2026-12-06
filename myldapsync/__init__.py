@@ -14,9 +14,8 @@
 import argparse
 import os
 import sys
-import mysql.connector
-
 import configparser
+import mysql.connector
 
 from myldapsync.ldaputils.connection import connect_ldap_server
 from myldapsync.ldaputils.users import *
